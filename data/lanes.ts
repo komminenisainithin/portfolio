@@ -14,7 +14,7 @@ export const lanes: Lane[] = [
   {
     name: "B2B ordering",
     steps: [
-      { label: "Log in", detail: "Dealers and retailers sign in with a one-time password." },
+      { label: "Log in", detail: "Dealers and retailers sign in to their business account." },
       { label: "Pick variants", detail: "Many sizes and variants are selected together in one bulk order." },
       { label: "Set quantity", detail: "Quantities are managed per variant for large orders." },
       { label: "Apply deals", detail: "Promotional deals are applied before checkout." },

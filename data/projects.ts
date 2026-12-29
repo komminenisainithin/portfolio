@@ -8,6 +8,8 @@ export type Project = {
   work: { title: string; text: string }[];
   stack: string[];
   url?: string;
+  /** A real screenshot in public/work, or an illustration drawn in ProjectArt. */
+  visual: { image: string } | { art: "admin" | "bulk" | "phones" | "attendance" | "booking" };
   featured: boolean;
 };
 
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "MySQL", "Redis"],
     url: "https://arenasport.in",
+    visual: { image: "/work/arena.webp" },
     featured: true,
   },
   {
@@ -49,6 +52,7 @@ export const projects: Project[] = [
       { title: "Reporting", text: "Sales and customer reports, visitor analytics and abandoned cart recovery." },
     ],
     stack: ["Next.js", "React", "TypeScript", "Laravel", "MySQL", "Redis"],
+    visual: { art: "admin" },
     featured: true,
   },
   {
@@ -56,16 +60,17 @@ export const projects: Project[] = [
     name: "SportsDrive B2B",
     kind: "Wholesale ordering",
     context: "Sportiff India",
-    summary: "Bulk ordering for dealers, retailers and business customers, with OTP login and promotional deals.",
+    summary: "Bulk ordering for dealers, retailers and business customers, with variant selection and promotional deals.",
     overview:
       "Dealers and retailers order many sizes and variants at once. SportsDrive B2B gives them a login and an ordering flow built around quantities.",
     work: [
       { title: "Bulk ordering", text: "Variant selection, quantity management and order placement designed for large orders." },
-      { title: "Account access", text: "OTP-based authentication and customer address management." },
+      { title: "Account access", text: "Customer login, registration and address management." },
       { title: "Deals and checkout", text: "Promotional deals applied through to checkout." },
     ],
     stack: ["Next.js", "React", "TypeScript", "Laravel", "MySQL"],
     url: "https://b2b.sportsdrive.in",
+    visual: { art: "bulk" },
     featured: true,
   },
   {
@@ -82,13 +87,14 @@ export const projects: Project[] = [
       { title: "Integrations", text: "Payment gateway, promotional offers, recommendations and stock availability." },
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "MySQL"],
+    visual: { art: "phones" },
     featured: true,
   },
   {
     slug: "tiffin-books",
     name: "Tiffin Books",
     kind: "Finance app",
-    context: "Personal project",
+    context: "My own product",
     summary: "Daily sales, purchases, expenses and profit for tiffin and hotel businesses.",
     overview:
       "Tiffin Books helps small food businesses keep their daily accounts in one dashboard instead of a paper ledger.",
@@ -97,8 +103,10 @@ export const projects: Project[] = [
       { title: "Dashboard", text: "Profit and transaction analytics across phone and desktop." },
       { title: "Backend", text: "REST APIs for transactions, analytics, authentication and account settings, with protected routes." },
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB Atlas", "Vercel", "Render"],
-    featured: false,
+    stack: ["MongoDB", "Express", "React", "Node.js", "Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Render"],
+    url: "https://tiffinbooks.vercel.app",
+    visual: { image: "/work/tiffin-books-login.webp" },
+    featured: true,
   },
   {
     slug: "hrms",
@@ -113,7 +121,8 @@ export const projects: Project[] = [
       { title: "Access control", text: "Separate permissions for HR administrators, managers and employees." },
       { title: "APIs", text: "Endpoints for employee management, attendance processing and leave approval." },
     ],
-    stack: ["React", "Redux Toolkit", "Context API", "Node.js", "Express", "MongoDB"],
+    stack: ["MongoDB", "Express", "React", "Node.js", "Redux Toolkit", "Context API"],
+    visual: { art: "attendance" },
     featured: false,
   },
   {
@@ -128,8 +137,8 @@ export const projects: Project[] = [
       { title: "Booking interface", text: "Screens for doctor information, patient interactions and appointment booking." },
       { title: "Integration", text: "API integration, database operations, validation and testing." },
     ],
-    // TODO: add the technologies used on this project.
-    stack: [],
+    stack: ["MongoDB", "Express", "React", "Node.js"],
+    visual: { art: "booking" },
     featured: false,
   },
 ];

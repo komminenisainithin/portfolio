@@ -3,12 +3,12 @@ import { profile } from "@/data/profile";
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mt-12 bg-surface">
+    <section id="contact" aria-labelledby="contact-title" className="panel mt-12">
       <div className="shell py-20 sm:py-28">
         <h2 id="contact-title" className="text-3xl font-extrabold tracking-[-0.02em] sm:text-5xl">
           Get in touch
         </h2>
-        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-muted">
+        <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-white/85">
           Have a role or a project to discuss? Email is the best way to reach me.
         </p>
         <a

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ProjectWindow from "@/components/ProjectWindow";
 import { projects } from "@/data/projects";
 
 export const dynamicParams = false;
@@ -39,13 +40,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       {project.url && (
         <a
           href={project.url}
-          className="mt-8 inline-block bg-ink px-6 py-3.5 font-semibold text-water transition-colors hover:bg-deep"
+          className="button mt-8"
         >
           Visit {project.url.replace("https://", "")}
         </a>
       )}
 
-      <div className="mt-16 grid gap-x-16 gap-y-12 border-t-2 border-ink pt-8 md:grid-cols-[2.2fr_1fr]">
+      <div className="mt-14">
+        <ProjectWindow project={project} preload />
+      </div>
+
+      <div className="mt-16 grid gap-x-16 gap-y-12 border-t border-line pt-8 md:grid-cols-[2.2fr_1fr]">
         <div>
           <h2 className="text-2xl font-bold">What I worked on</h2>
           <dl className="mt-4">

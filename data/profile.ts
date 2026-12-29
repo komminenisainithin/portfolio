@@ -13,6 +13,7 @@ export type Job = {
   role: string;
   period: string;
   place: string;
+  growth: string;
   summary: string;
   groups: { title: string; text: string }[];
 };
@@ -23,8 +24,9 @@ export const jobs: Job[] = [
     role: "Full Stack & AI Developer",
     period: "Feb 2026 – Present",
     place: "Hyderabad, hybrid",
+    growth: "Looking after whole systems",
     summary:
-      "I develop and maintain the Arena and SportsDrive stores, the B2B ordering platform, and the admin system that runs behind them.",
+      "I look after our ERP and e-\u2060commerce systems end to end: planning the work, reviewing code, and shipping with Laravel, Next.js and TypeScript.",
     groups: [
       {
         title: "Catalogue and stock",
@@ -57,8 +59,9 @@ export const jobs: Job[] = [
     role: "Development Intern, full-time",
     period: "Oct 2025 – Jan 2026",
     place: "Remote",
+    growth: "Shipping features on the MERN stack",
     summary:
-      "I worked on two products during the internship: an HR management system and a doctor appointment booking system.",
+      "I worked on two MERN products during the internship: an HR management system and a doctor appointment booking system.",
     groups: [
       {
         title: "HRMS",
@@ -72,23 +75,33 @@ export const jobs: Job[] = [
   },
 ];
 
-export const skills: { title: string; items: string[] }[] = [
-  { title: "Languages", items: ["TypeScript", "JavaScript", "PHP", "Python", "SQL"] },
+/** Every tool listed here needs a logo in data/icons.ts. Skills without one go in `also`. */
+export const skills: { title: string; tools: string[]; also: string }[] = [
   {
     title: "Frontend",
-    items: ["Next.js", "React", "Tailwind CSS", "Redux Toolkit", "Context API", "React Hook Form", "Zod"],
+    tools: ["Next.js", "React", "TypeScript", "JavaScript", "Tailwind CSS", "Redux Toolkit", "React Hook Form", "Zod"],
+    also: "Context API, responsive design and SEO",
   },
   {
     title: "Backend",
-    items: ["Node.js", "Express", "Laravel", "REST APIs", "JWT auth", "Role-based access", "BullMQ", "Webhooks"],
+    tools: ["Laravel", "Node.js", "Express", "PHP"],
+    also: "REST APIs, JWT auth, role-based access, BullMQ jobs, webhooks and Python",
   },
-  { title: "Data", items: ["MySQL", "MongoDB", "Mongoose", "Redis", "Indexing", "Query optimization"] },
   {
-    title: "Integrations",
-    items: ["HDFC Payment Gateway", "BlueDart", "Mappls", "Cloudinary", "OTP login", "OpenAI API"],
+    title: "Data",
+    tools: ["MySQL", "MongoDB", "Redis", "Mongoose"],
+    also: "SQL, database design, indexing and query optimization",
   },
-  { title: "Deployment", items: ["Linux", "Nginx", "PM2", "Supervisor", "Git", "Vercel", "Render"] },
-  { title: "AI-assisted development", items: ["Cursor", "OpenAI Codex", "ChatGPT"] },
+  {
+    title: "Tools and deployment",
+    tools: ["Linux", "Nginx", "PM2", "Git", "GitHub", "Vercel", "Render", "Postman"],
+    also: "Supervisor, staging and production releases",
+  },
+];
+
+export const connected = [
+  { title: "Services I integrate", items: ["HDFC Payment Gateway", "BlueDart", "Mappls", "Cloudinary", "OpenAI API", "OTP login"] },
+  { title: "AI tools I work with", items: ["Cursor", "OpenAI Codex", "ChatGPT"] },
 ];
 
 export const certifications = [
