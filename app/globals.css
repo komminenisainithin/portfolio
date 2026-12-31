@@ -1,18 +1,26 @@
+/* Hallmark · genre: modern-minimal · theme: Astryx Neutral (by request) · redesign: full · modes: light+dark · accent: ink */
+/* Astryx ships its own reset. Declaring the order first keeps Tailwind on top of it. */
+@layer reset, astryx-base, astryx-theme, theme, base, components, utilities;
 @import "tailwindcss";
+@import "@astryxdesign/theme-neutral/theme.css";
 
+/*
+ * Colours come from the Astryx Neutral theme (html[data-astryx-theme="neutral"]).
+ * The interface stays black, white and grey, so the project screenshots carry the colour.
+ */
 :root {
   color-scheme: light dark;
-  --page: light-dark(#f3f5fb, #0a0f24);
-  --surface: light-dark(#ffffff, #141b3a);
-  --soft: light-dark(#dfe4ff, #2a3778);
-  --ink: light-dark(#0e1330, #eef1ff);
-  --muted: light-dark(#535a78, #a8b1d6);
-  --line: light-dark(#d5daeb, #2b3563);
-  --brand: light-dark(#2a3df0, #93a3ff);
-  --on-brand: light-dark(#ffffff, #0a0f24);
-  --sun: light-dark(#ffb21f, #ffc04d);
-  --panel: light-dark(#2334dd, #1c2a94);
-  --panel-lift: light-dark(#4456f5, #2b3cb8);
+  --page: var(--color-background-card);
+  --well: light-dark(#f1f1f1, #262626);
+  --ink: var(--color-accent);
+  --muted: light-dark(#5c5c5c, #b0b0b0);
+  --line: light-dark(#dedede, #3a3a3a);
+  --on-ink: var(--color-on-accent);
+  --band: light-dark(#1b1b1b, #262626);
+  --on-band: #f1f1f1;
+  --on-band-muted: #b9b9b9;
+  --band-line: light-dark(#3d3d3d, #434343);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -23,178 +31,252 @@
 
 @theme inline {
   --color-page: var(--page);
-  --color-surface: var(--surface);
-  --color-soft: var(--soft);
+  --color-well: var(--well);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-brand: var(--brand);
-  --color-on-brand: var(--on-brand);
-  --color-sun: var(--sun);
-  --color-panel: var(--panel);
-  --font-sans: var(--font-archivo);
+  --color-on-ink: var(--on-ink);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-on-band-muted: var(--on-band-muted);
+  --color-band-line: var(--band-line);
+  --font-sans: var(--font-figtree);
+  --text-display: clamp(2.5rem, 5.4vw, 4.75rem);
+  --text-section: clamp(2rem, 3.8vw, 3.25rem);
+  --text-title: clamp(1.375rem, 1.8vw, 1.5625rem);
+  --text-lead: clamp(1.125rem, 1.5vw, 1.3125rem);
 }
 
 @layer base {
+  /* Text keeps the size and colour of its section, not Astryx's element defaults. */
+  :where(h1, h2, h3, h4, h5, h6, p) {
+    font: inherit;
+    color: inherit;
+  }
   html {
+    overflow-x: clip;
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 5rem;
   }
   body {
+    overflow-x: clip;
     background: var(--page);
     color: var(--ink);
+    line-height: 1.6;
   }
   h1,
-  h2 {
-    font-stretch: 118%;
+  h2,
+  h3 {
+    min-width: 0;
+    overflow-wrap: break-word;
     text-wrap: balance;
+    font-weight: 600;
   }
-  p {
+  h1 {
+    font-size: var(--text-display);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  h2 {
+    font-size: var(--text-section);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  h3 {
+    font-size: var(--text-title);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  p,
+  dd {
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--brand);
-    color: var(--on-brand);
+    background: var(--ink);
+    color: var(--on-ink);
   }
   :focus-visible {
-    outline: 2px solid var(--focus, var(--brand));
+    outline: 2px solid currentColor;
     outline-offset: 4px;
+    border-radius: 2px;
   }
 }
 
 @utility shell {
   width: 100%;
-  max-width: 76rem;
+  max-width: 82rem;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
 }
 
 @utility link {
   text-decoration: underline;
-  text-decoration-color: var(--link-line, var(--line));
-  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 5px;
-  transition: text-decoration-color 150ms;
+  transition: text-decoration-color 120ms;
   &:hover {
-    text-decoration-color: var(--link-hover, var(--brand));
+    text-decoration-color: currentColor;
   }
-}
-
-/* Bold blue blocks. Links and focus rings inside switch to colours that show up on blue. */
-@utility panel {
-  --link-line: rgb(255 255 255 / 0.45);
-  --link-hover: var(--sun);
-  --focus: var(--sun);
-  background: radial-gradient(120% 90% at 85% 0%, var(--panel-lift), transparent 70%) var(--panel);
-  color: #ffffff;
-}
-
-@utility card {
-  border-radius: 1rem;
-  background: var(--surface);
-  box-shadow: 0 1px 2px rgb(14 19 48 / 0.05), 0 10px 30px -18px rgb(14 19 48 / 0.22);
+  &:active {
+    text-decoration-thickness: 2px;
+  }
 }
 
 @utility button {
   display: inline-block;
-  border-radius: 0.75rem;
-  background: var(--brand);
-  color: var(--on-brand);
-  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 0.75rem 1.5rem;
   font-weight: 600;
-  transition: translate 250ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 250ms;
+  transition: background-color 120ms;
   &:hover {
-    translate: 0 -2px;
-    box-shadow: 0 12px 24px -10px var(--brand);
+    background: color-mix(in oklab, var(--ink) 82%, var(--page));
+  }
+  &:active {
+    background: color-mix(in oklab, var(--ink) 70%, var(--page));
   }
 }
 
-/* Headline words slide up from behind a mask on load. */
-@utility word {
-  display: inline-block;
+/* A real product screen. The hairline keeps white screenshots visible on a white page. */
+@utility shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+/* A project screenshot that eases in a little on hover, inside its frame. */
+@utility zoom {
+  display: block;
   overflow: clip;
-  overflow-clip-margin: 0.02em;
-  padding-bottom: 0.18em;
-  margin-bottom: -0.18em;
-  & > span {
-    display: inline-block;
-    animation: word-up 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
-    animation-delay: calc(var(--i) * 70ms);
+  border-radius: 0.75rem;
+  & img {
+    transition: transform 700ms var(--ease-settle);
+  }
+  &:hover img {
+    transform: scale(1.025);
   }
 }
 
-/* A single packet travelling along an SVG path that has pathLength={100}. */
-@utility packet {
-  stroke-linecap: round;
-  stroke-dasharray: 5 95;
-  stroke-dashoffset: 5;
-  animation: travel 3.6s linear infinite;
-  animation-delay: calc(var(--i, 0) * 1s);
+.nav-link {
+  position: relative;
 }
-
-/* Lights one item at a time out of six, a second each. */
-@utility cycle {
-  opacity: 0;
-  animation: cycle 6s linear infinite;
-  animation-delay: calc(var(--i, 0) * 1s);
-}
-
-@utility grow-x {
-  transform-box: fill-box;
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
   transform-origin: left;
-  animation: grow-x 5s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
-  animation-delay: calc(var(--i, 0) * -0.9s);
+  transition: transform 300ms var(--ease-settle);
+}
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
+  transform: scaleX(1);
 }
 
-@utility bob {
-  animation: bob 5s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i, 0) * -1.6s);
+.theme-icon {
+  transition: transform 500ms var(--ease-settle);
+}
+:root[data-theme="dark"] .theme-icon {
+  transform: rotate(180deg);
+}
+
+.timeline-fill {
+  transform: scaleY(var(--progress, 0));
+}
+
+/* Rows that open. Browsers without ::details-content simply open them at once. */
+.disclosure summary {
+  list-style: none;
+}
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.disclosure {
+  interpolate-size: allow-keywords;
+}
+.disclosure::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition: height 350ms var(--ease-settle), opacity 250ms, content-visibility 350ms allow-discrete;
+}
+.disclosure[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+/* The line above each step in the sale flow. */
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Headline words rise from behind a mask, then the intro follows. */
+  .word {
+    display: inline-block;
+    overflow: clip;
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+  }
+  .word > span {
+    display: inline-block;
+    animation: word-up 800ms var(--ease-settle) backwards;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+  .hero-rest {
+    animation: rise 700ms var(--ease-settle) 450ms backwards;
+  }
+
+  [data-js] [data-reveal] {
+    transition: opacity 600ms var(--ease-settle), translate 700ms var(--ease-settle), scale 500ms var(--ease-settle);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  [data-js] [data-reveal="true"]:not([data-shown]) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  [data-js] [data-reveal="dot"]:not([data-shown]) {
+    scale: 0;
+  }
+
+  /* The steps draw in order, on first view and each time a tab opens. */
+  [data-js] [data-reveal="steps"]:not([data-shown]) .step {
+    opacity: 0;
+  }
+  [data-reveal="steps"][data-shown] .step::before {
+    animation: draw 500ms var(--ease-settle) calc(var(--i) * 90ms) backwards;
+  }
+  [data-reveal="steps"][data-shown] .step > * {
+    animation: rise 500ms var(--ease-settle) calc(var(--i) * 90ms) backwards;
+  }
 }
 
 @keyframes word-up {
   from { transform: translateY(115%); }
 }
-@keyframes travel {
-  from { stroke-dashoffset: 5; }
-  to { stroke-dashoffset: -95; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
 }
-@keyframes cycle {
-  0%, 15% { opacity: 1; }
-  17%, 98% { opacity: 0; }
-  100% { opacity: 1; }
-}
-@keyframes grow-x {
-  from { transform: scaleX(0.25); }
-}
-@keyframes bob {
-  from { transform: translateY(-7px); }
-  to { transform: translateY(7px); }
-}
-@keyframes fit-screen {
-  0%, 35% { width: 100%; }
-  55%, 90% { width: 32%; }
-  100% { width: 100%; }
-}
-@keyframes fill {
-  0% { transform: scaleX(0); }
-  85%, 100% { transform: scaleX(1); }
+@keyframes draw {
+  from { transform: scaleX(0); }
 }
 
 ::view-transition-group(.morph) {
-  animation-duration: 450ms;
+  animation-duration: 420ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* The theme switch opens the new colours as a circle from the button. */
-.theme-switch::view-transition-old(root) {
-  animation: none;
-}
-.theme-switch::view-transition-new(root) {
-  animation: theme-open 600ms cubic-bezier(0.65, 0, 0.35, 1);
-}
-@keyframes theme-open {
-  from { clip-path: circle(0 at var(--x) var(--y)); }
-  to { clip-path: circle(150vmax at var(--x) var(--y)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -209,11 +291,5 @@
   ::view-transition-new(*) {
     animation: none !important;
     transition-duration: 0.01ms !important;
-  }
-  .cycle:not([data-first]) {
-    opacity: 0;
-  }
-  .cycle[data-first] {
-    opacity: 1;
   }
 }

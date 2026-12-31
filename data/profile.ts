@@ -13,7 +13,6 @@ export type Job = {
   role: string;
   period: string;
   place: string;
-  growth: string;
   summary: string;
   groups: { title: string; text: string }[];
 };
@@ -22,54 +21,52 @@ export const jobs: Job[] = [
   {
     company: "Sportiff India Pvt. Ltd.",
     role: "Full Stack & AI Developer",
-    period: "Feb 2026 – Present",
+    period: "Feb 2026 to Present",
     place: "Hyderabad, hybrid",
-    growth: "Looking after whole systems",
     summary:
-      "I look after our ERP and e-\u2060commerce systems end to end: planning the work, reviewing code, and shipping with Laravel, Next.js and TypeScript.",
+      "I work on our online stores and the ERP that runs behind them. I plan the work, write it in Laravel, Next.js and TypeScript, review code and put it live.",
     groups: [
       {
         title: "Catalogue and stock",
-        text: "Categories, brands, variants, SKUs, size charts, pricing and bulk product operations, with variant-level inventory and stock validation across sales channels.",
+        text: "I work on the screens for categories, brands, sizes, SKUs and prices, including bulk updates. Stock is tracked for every variant and checked on each sales channel.",
       },
       {
         title: "Orders and point of sale",
-        text: "Online and offline orders, tracking, cancellations and payment status, plus retail billing and exchanges.",
+        text: "Online and shop orders sit in one place, with tracking, cancellations and payment status. I also work on the billing and exchange screens for retail sales.",
       },
       {
         title: "Payments",
-        text: "HDFC Payment Gateway integration: online payments, transaction verification, reconciliation and settlement reporting.",
+        text: "I work on our HDFC Payment Gateway integration. It takes the payment, checks that it really went through, and matches it against orders for the settlement reports.",
       },
       {
         title: "Shipping",
-        text: "BlueDart integration: AWB generation, labels, courier pickup, tracking, PIN code serviceability and delivery estimates.",
+        text: "Our BlueDart integration creates the AWB and label, books the pickup and tracks the parcel. It also tells customers if we deliver to their PIN code and roughly when.",
       },
       {
         title: "Promotions and recovery",
-        text: "Quantity discounts, Buy X Get Y offers, dynamic cart calculations, abandoned cart recovery and visitor analytics.",
+        text: "Quantity discounts and Buy X Get Y offers that update as the cart changes. I also work on bringing back abandoned carts and on visitor analytics.",
       },
       {
         title: "Production support",
-        text: "Staging and production deployments, server log investigation, performance and SEO work, and fixes on both frontend and backend.",
+        text: "I deploy to staging and production, and when something breaks I go through the server logs to find out why. Speed and SEO work comes under this too.",
       },
     ],
   },
   {
     company: "Hertzworkz",
     role: "Development Intern, full-time",
-    period: "Oct 2025 – Jan 2026",
+    period: "Oct 2025 to Jan 2026",
     place: "Remote",
-    growth: "Shipping features on the MERN stack",
     summary:
-      "I worked on two MERN products during the internship: an HR management system and a doctor appointment booking system.",
+      "I worked on two MERN projects here, an HR system and a doctor appointment app.",
     groups: [
       {
         title: "HRMS",
-        text: "React modules for onboarding, attendance, leave and profiles, backed by Node.js and Express APIs with role-based access.",
+        text: "I built React screens for onboarding, attendance, leave and profiles, and worked on the Node.js and Express APIs behind them. What you can see depends on your role.",
       },
       {
         title: "Doctor appointments",
-        text: "Interfaces for doctor information and booking, with API integration, validation and testing.",
+        text: "I worked on the doctor information and booking screens, connected them to the APIs, and handled validation and testing.",
       },
     ],
   },

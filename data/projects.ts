@@ -1,3 +1,5 @@
+export type Screen = { src: string; alt: string };
+
 export type Project = {
   slug: string;
   name: string;
@@ -8,8 +10,8 @@ export type Project = {
   work: { title: string; text: string }[];
   stack: string[];
   url?: string;
-  /** A real screenshot in public/work, or an illustration drawn in ProjectArt. */
-  visual: { image: string } | { art: "admin" | "bulk" | "phones" | "attendance" | "booking" };
+  /** A real screenshot from the live site, in public/work. Leave out for systems that aren’t public. */
+  screen?: Screen;
   featured: boolean;
 };
 
@@ -19,19 +21,19 @@ export const projects: Project[] = [
     name: "Arena",
     kind: "B2C store",
     context: "Sportiff India",
-    summary: "A customer-facing store for swimming and sports products, from product listing to delivery tracking.",
+    summary: "The online store for Arena swimwear and gear in India.",
     overview:
-      "Arena sells swimming and sports products directly to customers. I develop and maintain the store, covering the shopping flow and the payment and delivery services it depends on.",
+      "Arena sells swimwear and swimming gear online. I build and maintain the store, from the shopping pages to payments and delivery.",
     work: [
-      { title: "Shopping flow", text: "Product listing, product details, cart, checkout, customer accounts and order history." },
-      { title: "Payment and delivery", text: "Online payments, shipment tracking, delivery estimates and PIN code validation." },
-      { title: "Helping people choose", text: "Ratings, reviews and size recommendations on product pages." },
-      { title: "Offers and recovery", text: "Promotional offers and abandoned cart recovery." },
-      { title: "Speed and search", text: "Ongoing work on mobile responsiveness, performance and SEO." },
+      { title: "Shopping flow", text: "The product pages, cart, checkout, customer accounts and order history." },
+      { title: "Payment and delivery", text: "Online payments, parcel tracking, delivery dates and checking if we deliver to a PIN code." },
+      { title: "Helping people choose", text: "Ratings, reviews and size suggestions on the product pages." },
+      { title: "Offers and recovery", text: "Running offers, and reminding people about carts they left behind." },
+      { title: "Speed and search", text: "I keep working on how it runs on phones, how fast it loads and how it shows up in search." },
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "MySQL", "Redis"],
     url: "https://arenasport.in",
-    visual: { image: "/work/arena.webp" },
+    screen: { src: "/work/arena-home.webp", alt: "Arena home page on a desktop screen" },
     featured: true,
   },
   {
@@ -39,20 +41,19 @@ export const projects: Project[] = [
     name: "Admin platform",
     kind: "Internal system",
     context: "Sportiff India",
-    summary: "One place to run products, stock, orders, customers, point of sale, shipping and settlements.",
+    summary: "Where the Sportiff team manages products, stock, orders, billing and shipping.",
     overview:
-      "The admin platform is where the business runs its sales channels. It brings product data, stock, online and offline orders, retail billing and reporting into a single system.",
+      "This is what the Sportiff team uses to run the business. Products, stock, online and shop orders, billing and reports are all in here.",
     work: [
-      { title: "Product management", text: "Product data, size master and measurements, with import and export for bulk changes." },
-      { title: "Inventory management", text: "Variant-level stock, validation and availability across sales channels." },
-      { title: "Order management", text: "Online and offline orders, tracking, payment status and cancellations." },
-      { title: "Point of sale", text: "Product selection, customer details, billing and exchanges for retail sales." },
-      { title: "Customer management", text: "Profiles, order history, activity and customer journey tracking." },
-      { title: "Shipping and settlement", text: "Logistics management, payment settlement and reconciliation." },
-      { title: "Reporting", text: "Sales and customer reports, visitor analytics and abandoned cart recovery." },
+      { title: "Product management", text: "Product details, sizes and measurements. Bulk changes can be done with import and export." },
+      { title: "Inventory management", text: "Stock for every variant, and what’s available on each sales channel." },
+      { title: "Order management", text: "Online and shop orders, with tracking, payment status and cancellations." },
+      { title: "Point of sale", text: "The screen staff use to pick products, add the customer, make the bill and handle exchanges." },
+      { title: "Customer management", text: "Customer profiles, past orders and what they’ve been doing on the site." },
+      { title: "Shipping and settlement", text: "Managing deliveries, and matching the payments we receive with the orders." },
+      { title: "Reporting", text: "Sales and customer reports, visitor numbers and abandoned carts." },
     ],
     stack: ["Next.js", "React", "TypeScript", "Laravel", "MySQL", "Redis"],
-    visual: { art: "admin" },
     featured: true,
   },
   {
@@ -60,17 +61,17 @@ export const projects: Project[] = [
     name: "SportsDrive B2B",
     kind: "Wholesale ordering",
     context: "Sportiff India",
-    summary: "Bulk ordering for dealers, retailers and business customers, with variant selection and promotional deals.",
+    summary: "Where dealers and retailers log in and order in bulk.",
     overview:
-      "Dealers and retailers order many sizes and variants at once. SportsDrive B2B gives them a login and an ordering flow built around quantities.",
+      "Dealers don’t shop like regular customers. They order lots of sizes and variants together, so this site is built around quantities.",
     work: [
-      { title: "Bulk ordering", text: "Variant selection, quantity management and order placement designed for large orders." },
-      { title: "Account access", text: "Customer login, registration and address management." },
-      { title: "Deals and checkout", text: "Promotional deals applied through to checkout." },
+      { title: "Bulk ordering", text: "Picking variants, setting quantities and placing large orders." },
+      { title: "Account access", text: "Login, registration and saved addresses." },
+      { title: "Deals and checkout", text: "Deals that carry through to checkout." },
     ],
     stack: ["Next.js", "React", "TypeScript", "Laravel", "MySQL"],
     url: "https://b2b.sportsdrive.in",
-    visual: { art: "bulk" },
+    screen: { src: "/work/b2b-login.webp", alt: "SportsDrive B2B dealer login page" },
     featured: true,
   },
   {
@@ -78,34 +79,33 @@ export const projects: Project[] = [
     name: "SportsDrive",
     kind: "B2C store",
     context: "Sportiff India",
-    summary: "A mobile-first store for swimming and sports products, built from reusable components.",
+    summary: "Another Sportiff store for swimming and sports products, made for phones first.",
     overview:
-      "SportsDrive is a second consumer store, designed for phones first. I build its shared components and the path from product collection to checkout.",
+      "SportsDrive is our second store for regular customers, and it’s designed for phones first. I build the shared components and the pages that take someone from browsing to checkout.",
     work: [
-      { title: "Reusable interface", text: "Navigation, product collections, product cards and product detail pages." },
-      { title: "Buying flow", text: "Authentication, cart, checkout, delivery options and customer accounts." },
-      { title: "Integrations", text: "Payment gateway, promotional offers, recommendations and stock availability." },
+      { title: "Shared components", text: "The menu, collections, product cards and product pages." },
+      { title: "Buying flow", text: "Login, cart, checkout, delivery options and customer accounts." },
+      { title: "Integrations", text: "Payments, offers, product suggestions and stock." },
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "MySQL"],
-    visual: { art: "phones" },
     featured: true,
   },
   {
     slug: "tiffin-books",
     name: "Tiffin Books",
     kind: "Finance app",
-    context: "My own product",
-    summary: "Daily sales, purchases, expenses and profit for tiffin and hotel businesses.",
+    context: "Personal project",
+    summary: "An accounts app I made for tiffin and hotel businesses.",
     overview:
-      "Tiffin Books helps small food businesses keep their daily accounts in one dashboard instead of a paper ledger.",
+      "Small food businesses can use Tiffin Books in place of a paper ledger. They enter the day’s sales, purchases and expenses, and it shows their profit.",
     work: [
-      { title: "Daily records", text: "Sales entries, purchase records and expense tracking with filtering." },
-      { title: "Dashboard", text: "Profit and transaction analytics across phone and desktop." },
-      { title: "Backend", text: "REST APIs for transactions, analytics, authentication and account settings, with protected routes." },
+      { title: "Daily records", text: "Adding sales, purchases and expenses, and filtering them later." },
+      { title: "Dashboard", text: "Profit and transactions, on a phone or a computer." },
+      { title: "Backend", text: "The REST APIs for transactions, analytics, login and account settings." },
     ],
     stack: ["MongoDB", "Express", "React", "Node.js", "Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Render"],
     url: "https://tiffinbooks.vercel.app",
-    visual: { image: "/work/tiffin-books-login.webp" },
+    screen: { src: "/work/tiffin-login.webp", alt: "Tiffin Books login page" },
     featured: true,
   },
   {
@@ -113,16 +113,15 @@ export const projects: Project[] = [
     name: "HRMS",
     kind: "HR management",
     context: "Internship, Hertzworkz",
-    summary: "Clock-in, leave, recruitment and resignation workflows for employees, managers and HR.",
+    summary: "An HR system for clocking in, applying for leave, hiring and resignations.",
     overview:
-      "A web-based system for everyday employee administration. I built frontend modules and contributed to the APIs behind them.",
+      "A web app for everyday HR work. I built parts of the frontend and helped with the APIs.",
     work: [
-      { title: "Employee workflows", text: "Onboarding, clock-in and clock-out, leave management, recruitment and resignation." },
-      { title: "Access control", text: "Separate permissions for HR administrators, managers and employees." },
-      { title: "APIs", text: "Endpoints for employee management, attendance processing and leave approval." },
+      { title: "Employee workflows", text: "Onboarding, clocking in and out, leave, hiring and resignations." },
+      { title: "Access control", text: "HR, managers and employees each see only what they need." },
+      { title: "APIs", text: "APIs for employee records, attendance and leave approval." },
     ],
     stack: ["MongoDB", "Express", "React", "Node.js", "Redux Toolkit", "Context API"],
-    visual: { art: "attendance" },
     featured: false,
   },
   {
@@ -130,15 +129,14 @@ export const projects: Project[] = [
     name: "Doctor appointments",
     kind: "Booking system",
     context: "Internship, Hertzworkz",
-    summary: "A web application for finding doctor information and booking an appointment.",
+    summary: "An app for looking up a doctor and booking an appointment.",
     overview:
-      "A booking application that connects patients with doctors. I contributed to its interfaces and their integration with the backend.",
+      "Patients can look up doctors and book an appointment here. I worked on the screens and connected them to the backend.",
     work: [
-      { title: "Booking interface", text: "Screens for doctor information, patient interactions and appointment booking." },
-      { title: "Integration", text: "API integration, database operations, validation and testing." },
+      { title: "Booking interface", text: "The doctor information, patient and booking screens." },
+      { title: "Integration", text: "Connecting the APIs and database, plus validation and testing." },
     ],
     stack: ["MongoDB", "Express", "React", "Node.js"],
-    visual: { art: "booking" },
     featured: false,
   },
 ];

@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Figtree } from "next/font/google";
 import Navbar from "@/components/Navbar";
-import MotionProvider from "@/components/motion/MotionProvider";
+import ScrollMotion from "@/components/ScrollMotion";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  axes: ["wdth"],
 });
 
 const title = `${profile.name}, ${profile.role}`;
 const description =
-  "Full stack developer in Hyderabad building e-commerce stores, B2B ordering, point of sale and admin systems with Next.js, TypeScript, Node.js and Laravel.";
+  "I'm a full stack developer in Hyderabad. I work on online stores, B2B ordering, billing and admin systems using Next.js, TypeScript, Node.js and Laravel.";
 
 export const metadata: Metadata = {
   title: { default: title, template: `%s | ${profile.name}` },
@@ -23,12 +22,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${archivo.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning data-astryx-theme="neutral" data-scroll-behavior="smooth" className={`${figtree.variable} antialiased`}>
       <head>
-        {/* Applies a saved theme before first paint, so the page never flashes. */}
+        {/* Applies a saved theme before first paint, and lets scroll reveals hide content only when scripts run. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
+            __html: `document.documentElement.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
           }}
         />
       </head>
@@ -39,13 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
-        </noscript>
-        <MotionProvider>
-          <Navbar />
-          <main id="main">{children}</main>
-        </MotionProvider>
+        <Navbar />
+        <main id="main">{children}</main>
+        <ScrollMotion />
       </body>
     </html>
   );
