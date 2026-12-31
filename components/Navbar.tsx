@@ -8,8 +8,9 @@ import { profile } from "@/data/profile";
 
 // Phones show the two links a visitor needs most; the rest of the page is one scroll.
 const links = [
+  { label: "About", id: "about", phone: false },
+  { label: "What I Do", id: "capabilities", phone: false },
   { label: "Work", id: "work", phone: true },
-  { label: "What I do", id: "capabilities", phone: false },
   { label: "Experience", id: "experience", phone: false },
   { label: "Skills", id: "skills", phone: false },
   { label: "Contact", id: "contact", phone: true },

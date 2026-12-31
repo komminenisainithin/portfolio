@@ -3,7 +3,7 @@ import { connected, skills } from "@/data/profile";
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="shell pt-20 sm:pt-28">
+    <section id="skills" aria-labelledby="skills-title" className="shell py-20 sm:py-28">
       <div className="rounded-3xl bg-well p-6 sm:p-10 lg:p-14">
         <h2 id="skills-title" data-reveal>Skills</h2>
         <p data-reveal className="mt-5 text-lead text-muted">What I use at work and in my own projects.</p>

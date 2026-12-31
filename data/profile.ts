@@ -1,7 +1,7 @@
 export const profile = {
   name: "Sai Nithin Kommineni",
   role: "Full Stack & AI Developer",
-  company: "Sportiff India",
+  company: "SPORTIFF INDIA PVT. LTD.",
   location: "Hyderabad, India",
   email: "sainithin2702@gmail.com",
   linkedin: "https://www.linkedin.com/in/sainithinkommineni",
@@ -19,7 +19,7 @@ export type Job = {
 
 export const jobs: Job[] = [
   {
-    company: "Sportiff India Pvt. Ltd.",
+    company: "SPORTIFF INDIA PVT. LTD.",
     role: "Full Stack & AI Developer",
     period: "Feb 2026 to Present",
     place: "Hyderabad, hybrid",

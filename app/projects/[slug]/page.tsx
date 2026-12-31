@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProjectScreen from "@/components/ProjectScreen";
 import { projects } from "@/data/projects";
 
 export const dynamicParams = false;
@@ -44,12 +43,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           )}
         </div>
       </div>
-
-      {project.screen && (
-        <div className="mt-14">
-          <ProjectScreen project={project} sizes="(min-width: 1312px) 1184px, 92vw" preload />
-        </div>
-      )}
 
       <div className="mt-20 grid gap-x-16 gap-y-14 lg:grid-cols-[8fr_3fr]">
         <div>

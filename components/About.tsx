@@ -1,4 +1,4 @@
-import { certifications } from "@/data/profile";
+import { certifications, profile } from "@/data/profile";
 
 export default function About() {
   return (
@@ -7,12 +7,16 @@ export default function About() {
         <div>
           <h2 id="about-title" data-reveal>About</h2>
           <p data-reveal className="mt-8 max-w-[40ch] text-[clamp(1.375rem,2.3vw,1.875rem)] font-medium leading-snug tracking-[-0.015em]">
-            I&rsquo;m a full stack developer in Hyderabad. Most of what I build gets used at work all day, by people adding
-            products, checking stock, billing customers and sending out orders.
+            I&rsquo;m a Full Stack &amp; AI Developer based in Hyderabad, India. I work at {profile.company}, on the
+            company&rsquo;s ERP and e-commerce systems.
           </p>
           <p data-reveal className="mt-6 max-w-[60ch] text-lead text-muted">
-            I do frontend, APIs, database work and deployment, and I work with our technical leads, QA and the business
-            teams. In my own time I built Tiffin Books, an app that helps small food businesses keep their accounts.
+            I do the frontend, APIs, database and deployment, and I work with our technical leads, QA and business teams.
+            Before this I interned at Hertzworkz, where I worked on an HR system and a doctor appointment app.
+          </p>
+          <p data-reveal className="mt-4 max-w-[60ch] text-lead text-muted">
+            I studied Computer Science and Engineering, specialising in Artificial Intelligence, at Parul University. In
+            my own time I built Tiffin Books, an app that helps small food businesses keep their accounts.
           </p>
         </div>
         <div data-reveal>

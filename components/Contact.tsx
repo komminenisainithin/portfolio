@@ -7,7 +7,7 @@ export default function Contact() {
       <div className="shell py-24 sm:py-32">
         <h2 id="contact-title" data-reveal>Get in touch</h2>
         <p data-reveal className="mt-5 max-w-[52ch] text-lead text-on-band-muted">
-          If you have a job or a project in mind, send me an email. That&rsquo;s the easiest way to reach me.
+          Tell me what you need, even if it&rsquo;s only a rough idea. Email is the easiest way to reach me.
         </p>
         <a
           href={`mailto:${profile.email}`}

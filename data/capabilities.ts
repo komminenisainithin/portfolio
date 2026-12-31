@@ -1,29 +1,36 @@
-export type Capability = {
-  title: string;
-  text: string;
-  points: string[];
-};
+export type Capability = { title: string; text: string; points: string[] };
 
+/** What a client can ask for. `points` are things already built in the projects in data/projects.ts. */
 export const capabilities: Capability[] = [
   {
-    title: "Backend and data",
-    text: "I write the Laravel and Node.js code that decides what’s in stock, what an order costs and who is allowed to change it.",
-    points: ["REST APIs with validation and role-based access", "Indexing, query optimization and Redis caching", "Background jobs and webhooks"],
+    title: "Admin panels and ERP",
+    text: "One place for your team to manage the business, set up around how you already work.",
+    points: ["Products, stock and orders", "Different access for each role", "Reports, import and export"],
   },
   {
-    title: "Frontend and product",
-    text: "I build in Next.js and TypeScript. Some of it is for customers shopping on their phones, and some is for staff who have the admin panel open all day.",
-    points: ["Mobile-first storefronts and checkout", "Admin screens, dashboards and reports", "Reusable components and validated forms"],
+    title: "HR systems",
+    text: "For companies that want attendance, leave and staff records in one system.",
+    points: ["Clock-in and clock-out", "Leave requests and approval", "Onboarding, hiring and resignations"],
   },
   {
-    title: "Integrations and AI",
-    text: "I connect payment, courier and address services to our own system, so staff don’t have to switch between websites.",
-    points: ["HDFC payments, verification and settlement", "BlueDart labels, pickups and tracking", "OpenAI API and AI-assisted development"],
+    title: "Booking and appointment apps",
+    text: "For clinics, or any business where customers need to book a time.",
+    points: ["Doctor information", "Appointment booking", "Forms that check what people enter"],
   },
   {
-    title: "Deployment and support",
-    text: "I review code, test it on staging and put it live. If it breaks later, I help fix it.",
-    points: ["Linux servers with Nginx, PM2 and Supervisor", "Staging and production releases", "Server log investigation and fixes"],
+    title: "Billing and accounts",
+    text: "From a billing screen at the counter to a simple app for daily accounts.",
+    points: ["Bills and exchanges", "Sales, purchases and expenses", "Profit at a glance"],
+  },
+  {
+    title: "Online stores and B2B ordering",
+    text: "A store for your customers, or a separate site where dealers can order in bulk.",
+    points: ["Cart, checkout and offers", "Online payments", "Delivery and tracking"],
+  },
+  {
+    title: "APIs and integrations",
+    text: "If you already have a system, I can add to it or connect it to other services.",
+    points: ["Payment gateways and couriers", "OTP login and maps", "OpenAI API"],
   },
 ];
 

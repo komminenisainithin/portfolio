@@ -1,5 +1,3 @@
-export type Screen = { src: string; alt: string };
-
 export type Project = {
   slug: string;
   name: string;
@@ -10,8 +8,6 @@ export type Project = {
   work: { title: string; text: string }[];
   stack: string[];
   url?: string;
-  /** A real screenshot from the live site, in public/work. Leave out for systems that aren’t public. */
-  screen?: Screen;
   featured: boolean;
 };
 
@@ -33,7 +29,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "MySQL", "Redis"],
     url: "https://arenasport.in",
-    screen: { src: "/work/arena-home.webp", alt: "Arena home page on a desktop screen" },
     featured: true,
   },
   {
@@ -71,23 +66,6 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Laravel", "MySQL"],
     url: "https://b2b.sportsdrive.in",
-    screen: { src: "/work/b2b-login.webp", alt: "SportsDrive B2B dealer login page" },
-    featured: true,
-  },
-  {
-    slug: "sportsdrive",
-    name: "SportsDrive",
-    kind: "B2C store",
-    context: "Sportiff India",
-    summary: "Another Sportiff store for swimming and sports products, made for phones first.",
-    overview:
-      "SportsDrive is our second store for regular customers, and it’s designed for phones first. I build the shared components and the pages that take someone from browsing to checkout.",
-    work: [
-      { title: "Shared components", text: "The menu, collections, product cards and product pages." },
-      { title: "Buying flow", text: "Login, cart, checkout, delivery options and customer accounts." },
-      { title: "Integrations", text: "Payments, offers, product suggestions and stock." },
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "MySQL"],
     featured: true,
   },
   {
@@ -105,7 +83,6 @@ export const projects: Project[] = [
     ],
     stack: ["MongoDB", "Express", "React", "Node.js", "Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Render"],
     url: "https://tiffinbooks.vercel.app",
-    screen: { src: "/work/tiffin-login.webp", alt: "Tiffin Books login page" },
     featured: true,
   },
   {
@@ -138,5 +115,21 @@ export const projects: Project[] = [
     ],
     stack: ["MongoDB", "Express", "React", "Node.js"],
     featured: false,
+  },
+  {
+    slug: "sportsdrive",
+    name: "SportsDrive",
+    kind: "B2C store",
+    context: "Sportiff India",
+    summary: "Another Sportiff store for swimming and sports products, made for phones first.",
+    overview:
+      "SportsDrive is our second store for regular customers, and it’s designed for phones first. I build the shared components and the pages that take someone from browsing to checkout.",
+    work: [
+      { title: "Shared components", text: "The menu, collections, product cards and product pages." },
+      { title: "Buying flow", text: "Login, cart, checkout, delivery options and customer accounts." },
+      { title: "Integrations", text: "Payments, offers, product suggestions and stock." },
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "MySQL"],
+    featured: true,
   },
 ];

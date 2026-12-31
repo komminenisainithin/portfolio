@@ -12,7 +12,7 @@ const figtree = Figtree({
 
 const title = `${profile.name}, ${profile.role}`;
 const description =
-  "I'm a full stack developer in Hyderabad. I work on online stores, B2B ordering, billing and admin systems using Next.js, TypeScript, Node.js and Laravel.";
+  "I'm a full stack developer in Hyderabad. I build web apps to your requirements, like HR systems, booking apps, admin panels, billing and online stores.";
 
 export const metadata: Metadata = {
   title: { default: title, template: `%s | ${profile.name}` },

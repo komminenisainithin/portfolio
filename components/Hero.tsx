@@ -1,6 +1,6 @@
 import { profile } from "@/data/profile";
 
-const headline = "I build online stores and the systems that run them.";
+const headline = "I build web apps around what your business needs.";
 
 export default function Hero() {
   return (
@@ -16,7 +16,7 @@ export default function Hero() {
       </h1>
       <div className="hero-rest mt-7 flex flex-wrap items-end justify-between gap-x-16 gap-y-7">
         <p className="max-w-[46ch] text-lead text-muted">
-          I&rsquo;m Sai Nithin, a {profile.role} at {profile.company}. I work on our shopping sites and the ERP behind them.
+          I&rsquo;m Sai Nithin, {profile.role} at {profile.company}
         </p>
         <div className="flex items-center gap-6 font-semibold">
           <a href="#work" className="button">

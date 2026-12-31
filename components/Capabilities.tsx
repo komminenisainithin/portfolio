@@ -2,11 +2,11 @@ import { capabilities } from "@/data/capabilities";
 
 export default function Capabilities() {
   return (
-    <section id="capabilities" aria-labelledby="capabilities-title" className="shell py-28 sm:py-36">
+    <section id="capabilities" aria-labelledby="capabilities-title" className="shell">
       <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[4fr_7fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 id="capabilities-title" data-reveal>What I do</h2>
-          <p data-reveal className="mt-5 max-w-[34ch] text-lead text-muted">I work on all parts of a project, so I can usually follow a problem wherever it goes.</p>
+          <h2 id="capabilities-title" data-reveal>What I Do</h2>
+          <p data-reveal className="mt-5 max-w-[34ch] text-lead text-muted">These are the kinds of things I&rsquo;ve worked on. If yours isn&rsquo;t here, ask me anyway.</p>
         </div>
         <div>
           {capabilities.map((c) => (
